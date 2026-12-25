@@ -21,7 +21,7 @@ img{max-width:100%;display:block}
 .hero-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .ph{display:flex;align-items:flex-end;padding:var(--page-pad);font-size:11px;letter-spacing:.2em;color:#8a857a}
 .hero-body{padding:var(--s3) var(--page-pad) var(--s4)}
-.hero h1{font:700 clamp(30px,8.4vw,64px)/1.05 var(--f-display);letter-spacing:-.01em;margin:10px 0 var(--s3)}
+.hero .show-title{font:700 clamp(30px,8.4vw,64px)/1.05 var(--f-display);letter-spacing:-.01em;margin:10px 0 var(--s3)}
 .facts{display:grid;gap:0;margin-bottom:var(--s3)}
 .facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--c-line);font-size:14px}
 .facts div:last-child{border-bottom:1px solid var(--c-line)}
@@ -135,7 +135,7 @@ footer{padding:var(--s5) 0 var(--s4);border-top:1px solid var(--c-line);font-siz
 .hero-body{position:relative;z-index:2;text-align:center;padding:var(--s5) var(--page-pad) var(--s4);max-width:520px;width:100%;margin:0 auto}
 .hero .eyebrow{display:block;color:#aaa;letter-spacing:.3em;font-size:10px;margin-bottom:18px}
 .script{font:italic 400 clamp(34px,10vw,52px)/1 "Snell Roundhand","Apple Chancery","Brush Script MT",cursive;margin-bottom:-6px;opacity:.9}
-.hero h1{font:400 clamp(48px,15vw,84px)/1 Didot,"Bodoni 72","Playfair Display",Georgia,serif;letter-spacing:.02em;margin:0}
+.hero .show-title{font:400 clamp(48px,15vw,84px)/1 Didot,"Bodoni 72","Playfair Display",Georgia,serif;letter-spacing:.02em;margin:0}
 .h1sub{letter-spacing:.2em;font-size:13px;margin:6px 0 var(--s3);text-transform:uppercase}
 .hero .tagline{color:#ddd}.hero .tagline::before{display:none}
 .hero .facts{text-align:left;margin:0 0 var(--s2)}
@@ -188,8 +188,8 @@ section.sec.dark{background:#0a0a0a;color:#fff;border:0;padding:var(--s6) 0}
 .wordmark{font-size:clamp(56px,19vw,240px);white-space:nowrap}
 .logos{flex-wrap:wrap;gap:12px 20px;letter-spacing:.12em}
 .logos a,.logos span{white-space:nowrap}
-.hero h1{white-space:nowrap}
-@media (min-width:860px){.hero h1{font-size:clamp(56px,6.2vw,84px)}}
+.hero .show-title{white-space:nowrap}
+@media (min-width:860px){.hero .show-title{font-size:clamp(56px,6.2vw,84px)}}
 @media (min-width:860px){.about-photos{max-width:560px}.venue-img{max-width:720px}}
 @media (min-width:860px){.bar{display:none!important}}
 
@@ -269,8 +269,8 @@ html{scroll-padding-top:84px}
 @media (min-width:860px){.vnav{display:flex}.vid{flex-basis:230px}}
 
 /* 긴 영문 타이틀(8자 초과)은 한 줄에 맞게 축소 */
-.hero h1.long{font-size:clamp(34px,10.6vw,64px)}
-@media (min-width:860px){.hero h1.long{font-size:clamp(44px,4.4vw,60px)}}
+.hero .show-title.long{font-size:clamp(34px,10.6vw,64px)}
+@media (min-width:860px){.hero .show-title.long{font-size:clamp(44px,4.4vw,60px)}}
 
 /* ===== SHORTS 자동 흐름(마키): 한 줄, 끊김 없이 왼쪽으로 ===== */
 .sec.videos{overflow:hidden}
@@ -334,8 +334,8 @@ html{scroll-padding-top:84px}
   .hero-body{width:var(--bw);margin:0 var(--rp) 0 auto}
   .hero-img{justify-content:flex-end;padding:0 calc(var(--bw) + var(--rp) + var(--gap)) 0 0}
   .hero-img img{width:var(--pw)}
-  .hero h1.long{font-size:calc(var(--bw)*.115)}
-  .hero h1:not(.long){font-size:calc(var(--bw)*.15)}
+  .hero .show-title.long{font-size:calc(var(--bw)*.115)}
+  .hero .show-title:not(.long){font-size:calc(var(--bw)*.15)}
   .hero .facts div{font-size:max(14px,calc(var(--bw)*.027))}
   .hero .facts dt{width:calc(var(--bw)*.18)}
   .hero .btn{font-size:max(15px,calc(var(--bw)*.03));padding-top:max(16px,calc(var(--bw)*.03));padding-bottom:max(16px,calc(var(--bw)*.03))}

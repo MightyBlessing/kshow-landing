@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/", "destination": "/leewoogon", "permanent": false },
+    { "source": "/qna.html", "destination": "/leewoogon/qna.html", "permanent": false }
+  ],
+  "rewrites": [{ "source": "/leewoogon", "destination": "/leewoogon/index.html" }]
+}

@@ -1,0 +1,22 @@
+/* ===== 디자인 토큰: 새 디자인을 받으면 여기부터 바꾸세요 ===== */
+:root{
+  --c-bg:#ffffff;
+  --c-fg:#0a0a0a;
+  --c-sub:#8a8a8a;
+  --c-line:#e6e6e6;
+  --c-accent:#0a0a0a;       /* 버튼 */
+  --c-accent-fg:#fff;
+  --c-ph:#e8e8e8;        /* 이미지 플레이스홀더 */
+
+  --f-sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --f-display:var(--f-sans);
+  --track-wide:.22em;
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:72px; --s6:120px;
+  --page-pad:24px;
+  --max:1080px;
+  --bar-h:68px;          /* 모바일 하단 고정 버튼 높이 */
+  --radius:0px;
+  --photo-filter:none;   /* 흑백 처리하려면 grayscale(1) */
+  --c-point:#8a8a8a;
+}

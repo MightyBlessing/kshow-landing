@@ -31,8 +31,28 @@
   const openText = ()=> E.sale.opensAt ? fmtDT(E.sale.opensAt) : E.sale.openLabel;
 
   // 바인딩: data-bind="venue.name" (비어있으면 '추후 공개')
-  // 예매 버튼은 이벤터스로 바로 간다
-  function bookHref(el){el.href=E.payment.eventusUrl;el.target='_blank';el.rel='noopener'}
+  // 예매 버튼은 이벤터스로 바로 간다. 페이지를 열어 둔 채 오픈·마감 시각이 지나도 바뀌게
+  // 1초마다 상태를 보고, 달라졌을 때만 고친다.
+  const SHORT_TXT={before:'오픈 예정',on_sale:'예매하기',sold_out:'SOLD OUT',closed:'CLOSED'};
+  let shown;
+  function cta(){
+    const st=saleStatus(), open=st==='on_sale';
+    if(st===shown) return;
+    shown=st;
+    $$('[data-cta],[data-cta-short]').forEach(el=>{
+      const short='ctaShort' in el.dataset;
+      el.textContent=(short?SHORT_TXT:STATUS_TXT)[st];
+      el.classList.toggle('off',!open);
+      if(open){
+        el.href=E.payment.eventusUrl;el.target='_blank';el.rel='noopener';
+        el.removeAttribute('aria-disabled');el.removeAttribute('title');
+      }else{
+        ['href','target','rel'].forEach(a=>el.removeAttribute(a));
+        el.setAttribute('aria-disabled','true');
+        if(short) el.title=STATUS_TXT[st];
+      }
+    });
+  }
   function bind(){
     $$('[data-bind]').forEach(el=>{
       const k=el.dataset.bind; let val;
@@ -42,16 +62,6 @@
       else if(k==='$dateTime') val=[E.date.label,E.time.label].filter(Boolean).join(' · ');
       else val=get(E,k);
       el.innerHTML=v(val);
-    });
-    $$('[data-cta-short]').forEach(el=>{
-      const st=saleStatus(),T={before:'오픈 예정',on_sale:'예매하기',sold_out:'SOLD OUT',closed:'CLOSED'};
-      el.textContent=T[st];
-      if(st==='on_sale'){bookHref(el)}else{el.removeAttribute('href');el.classList.add('off');el.title=STATUS_TXT[st]}
-    });
-    $$('[data-cta]').forEach(el=>{
-      const st=saleStatus(); el.textContent=STATUS_TXT[st];
-      if(st==='on_sale'){bookHref(el);el.classList.remove('off')}
-      else{el.removeAttribute('href');el.classList.add('off');el.setAttribute('aria-disabled','true')}
     });
   }
 
@@ -75,5 +85,5 @@
   }
 
   window.K={E,$,$$,esc,won,v,fmtDT,saleStatus,STATUS_TXT,bind,Store,isIAB,priceText,TBD,T,footer};
-  document.addEventListener('DOMContentLoaded',bind);
+  document.addEventListener('DOMContentLoaded',()=>{bind();cta();setInterval(cta,1000)});
 })();

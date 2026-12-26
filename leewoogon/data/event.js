@@ -47,10 +47,10 @@ window.EVENT = {
   "venue": "/leewoogon/img/map.svg?v=1"
  },
  "sale": {
-  "override": "before",
-  "opensAt": null,
+  "override": null,
+  "opensAt": "2026-12-28T20:00:00+09:00",
   "closesAt": "2027-01-15T12:00:00+09:00",
-  "openLabel": "12월 28일(월) 오후 8시 예정"
+  "openLabel": "12월 28일(월) 오후 8시"
  },
  "date": {
   "label": "2027년 1월 16일(토) 오후 6시",
@@ -210,7 +210,7 @@ window.EVENT = {
     ],
     [
      "예매 시작",
-     "**12월 28일(월) 오후 8시** 예정",
+     "**12월 28일(월) 오후 8시**",
      false,
      "이벤터스 예매 · 당일 현장 판매 없음"
     ],
@@ -423,6 +423,6 @@ window.EVENT = {
   "refund": "/leewoogon/qna.html#refund"
  },
  "payment": {
-  "eventusUrl": null
+  "eventusUrl": "https://event-us.kr/kshow/event/143520"
  }
 };

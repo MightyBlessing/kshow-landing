@@ -28,7 +28,7 @@
     const p=E.tickets.map(t=>t.price), lo=Math.min(...p);
     return won(lo)+(E.priceNote?` (${E.priceNote})`:'');
   }
-  const openText = ()=> E.sale.opensAt ? fmtDT(E.sale.opensAt) : E.sale.openLabel;
+  const openText = ()=> E.sale.openLabel || fmtDT(E.sale.opensAt);   // 적어 둔 문구가 먼저
 
   // 바인딩: data-bind="venue.name" (비어있으면 '추후 공개')
   // 예매 버튼은 이벤터스로 바로 간다. 페이지를 열어 둔 채 오픈·마감 시각이 지나도 바뀌게

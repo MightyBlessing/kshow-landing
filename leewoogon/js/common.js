@@ -81,7 +81,7 @@
     $('#logos').innerHTML=[E.brand,...E.partners].map(p=>p.logo?`<a href="${esc(p.url||'#')}" target="_blank" rel="noopener" aria-label="${esc(p.name)}"><img class="flogo" src="${esc(p.logo)}" alt="${esc(p.name)}"></a>`:p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:`<span>${esc(p.name)}</span>`).join('')+(E.instagram?`<a href="${esc(E.instagram)}" target="_blank" rel="noopener" style="font-weight:500">INSTAGRAM</a>`:'');
     $('#flinks').innerHTML=[[E.legal.terms,'이용약관'],[E.legal.privacy,'<b>개인정보처리방침</b>'],[E.legal.refund,'취소 및 환불 정책']].filter(([u])=>u).map(([u,t])=>`<a href="${u}">${t}</a>`).join('');
     const b=E.business,q=b.contact;
-    $('#biz').innerHTML=`${esc(b.company)} · 대표 ${esc(b.ceo)} · 사업자등록번호 ${esc(b.regNo)}${b.ecommerceNo?' · 통신판매업 '+esc(b.ecommerceNo):''}<br>${esc(b.address)}<br>고객문의 ${esc(q.email)} / ${esc(q.phone)} ${q.hours?'('+esc(q.hours)+')':''}<br>© ${esc(E.brand.name)}. 기획·제작 ${esc(E.producer)} · 소속사 ${esc(E.agency)}`;
+    $('#biz').innerHTML=`${esc(b.company)} · 대표 ${esc(b.ceo)} · 사업자등록번호 ${esc(b.regNo)}${b.ecommerceNo?' · 통신판매업 '+esc(b.ecommerceNo):''}<br>${esc(b.address)}${b.phone?' · 전화 '+esc(b.phone):''}<br>고객문의 ${esc(q.email)}<br>© ${esc(E.brand.name)}. 기획·제작 ${esc(E.producer)} · 소속사 ${esc(E.agency)}`;
   }
 
   window.K={E,$,$$,esc,won,v,fmtDT,saleStatus,STATUS_TXT,bind,Store,isIAB,priceText,TBD,T,footer};

@@ -63,7 +63,7 @@
 <body>
 <header class="hdr light">
   <a class="logo" href="/leewoogon" aria-label="KSHOW"><img src="/leewoogon/img/brand/kshow-reverse.svg" alt="KSHOW"></a>
-  <a class="hbtn" data-cta-short>예매하기</a>
+  <a class="hbtn" data-cta-short="header">예매하기</a>
   <nav class="tabs" aria-label="페이지"><a href="/leewoogon" aria-current="page">공연 상세</a><a href="/leewoogon/qna.html">Q&amp;A</a></nav>
 </header>
 
@@ -81,7 +81,7 @@
       <div><dt>PRICE</dt><dd data-bind="$price">33,000원 (부가세 포함)</dd></div>
       <div><dt>TICKET OPEN</dt><dd data-bind="$open"></dd></div>
     </dl>
-    <a class="btn" data-cta></a>
+    <a class="btn" data-cta="hero"></a>
     <p class="pay-note" id="payNote"></p>
   </div>
 </section>
@@ -106,7 +106,7 @@
       <ul id="refundList"></ul>
       <a class="more" href="/leewoogon/qna.html#refund">취소·환불 방법 보기</a>
     </div>
-    <a class="btn book-btn" data-cta></a>
+    <a class="btn book-btn" data-cta="ticket"></a>
   </div>
 </div></section>
 
@@ -156,10 +156,10 @@
   <div id="biz"></div>
 </div></footer>
 
-<div class="bar"><div class="bar-price"><small>1인 티켓</small><b data-bind="$price1"></b></div><a class="btn" data-cta></a></div>
+<div class="bar"><div class="bar-price"><small>1인 티켓</small><b data-bind="$price1"></b></div><a class="btn" data-cta="bar"></a></div>
 
 <script src="/leewoogon/data/event.js?v=20261226b"></script>
-<script src="/leewoogon/js/common.js?v=20261226b"></script>
+<script src="/leewoogon/js/common.js?v=20261228a"></script>
 <script src="/leewoogon/js/fx.js?v=20261224m" defer></script>
 <script>
 (function(){const {E,$,esc,v,fmtDT}=K;

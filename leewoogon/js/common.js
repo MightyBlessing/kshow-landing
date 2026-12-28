@@ -53,6 +53,24 @@
       }
     });
   }
+
+  // 조회수와 예매 클릭 수. 같은 주소의 크쇼 홈페이지 서버가 받아 센다.
+  // 탭마다 새로 뽑은 번호만 보내고(누구인지 모른다), 세지 못해도 페이지와 예매 버튼은 그대로 돈다.
+  // 새 공연 폴더를 만들면 서버 담당이 홈페이지 쪽 목록에 폴더 이름을 더해야 세어진다.
+  const tab=(k,val)=>{try{if(val)sessionStorage.setItem(k,val);return sessionStorage.getItem(k)}catch(e){return val}};   // 저장소가 막힌 인앱 브라우저에서는 방금 준 값만
+  let visit;
+  function count(event,placement){
+    try{
+      const off=tab('kshow-analytics-off',/[?&]analytics=off\b/.test(location.search)&&'true');   // 우리끼리 볼 때는 주소 끝에 ?analytics=off
+      if(off||location.hostname!=='kshow.live-text.app'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl) return;
+      visit=visit||tab('kshow-show-visit')||tab('kshow-show-visit',crypto.randomUUID());
+      const w=innerWidth, path=location.pathname;
+      fetch('/api/analytics',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({
+        event,sessionId:visit,timestamp:new Date().toISOString(),deviceType:w<768?'mobile':w<1024?'tablet':'desktop',
+        properties:{show:path.split('/')[1],page:/qna/.test(path)?'qna':'detail',placement}
+      })}).catch(()=>{});
+    }catch(e){}
+  }
   function bind(){
     $$('[data-bind]').forEach(el=>{
       const k=el.dataset.bind; let val;
@@ -85,5 +103,7 @@
   }
 
   window.K={E,$,$$,esc,won,v,fmtDT,saleStatus,STATUS_TXT,bind,Store,isIAB,priceText,TBD,T,footer};
-  document.addEventListener('DOMContentLoaded',()=>{bind();cta();setInterval(cta,1000)});
+  document.addEventListener('DOMContentLoaded',()=>{bind();cta();setInterval(cta,1000);count('show_viewed')});
+  // 예매가 열려 있을 때만 버튼에 href가 있다. 닫힌 버튼을 누른 건 세지 않는다
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-cta][href],[data-cta-short][href]');if(a)count('show_ticket_clicked',a.dataset.cta||a.dataset.ctaShort)});
 })();

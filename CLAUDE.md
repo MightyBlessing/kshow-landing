@@ -48,13 +48,13 @@ npx serve -l 3077 .
 
 브라우저에서 http://localhost:3077/leewoogon/ 을 열어요. 휴대폰 폭(375px)으로 공연 상세와 Q&A를 둘 다 봐요.
 
-## 예매 버튼 (12/28 월 오후 8시에 저절로 열려요)
+## 예매 버튼 (열고 잠그기)
 
-이벤터스 행사 주소와 오픈 시각은 이미 넣어 뒀어요. 오후 8시가 되면 버튼이 저절로 '예매하기'로 바뀌고 1/15 낮 12시에 '판매 종료'가 돼요. 바꿀 일이 있으면 `leewoogon/data/event.js` 의 이 값들이에요.
+지금 잠겨 있는지는 `sale.override` 를 봐요. `"before"` 면 잠긴 거라 오픈 시각이 지나도 '티켓 오픈 예정'으로 남고, `null` 이면 `opensAt` 시각에 버튼이 저절로 '예매하기'로 바뀌어요. 1/15 낮 12시에는 '판매 종료'가 돼요. 열거나 미룰 때는 이벤터스 판매 시작 시각을 먼저 맞춰요. 바꿀 일이 있으면 `leewoogon/data/event.js` 의 이 값들이에요.
 
 ```js
 "sale": {
-  "override": null,                              // 평소엔 null
+  "override": null,                              // null = 시각대로 열림, "before" = 잠금
   "opensAt": "2026-12-28T20:00:00+09:00",        // 오픈 시각
   ...
 "payment": { "eventusUrl": "https://event-us.kr/kshow/event/143520" }   // 이벤터스 행사 주소
